@@ -1,0 +1,25 @@
+# Progress Tracker — DSC 190/291 Learning Theory
+
+## Phase 0: Repository Setup (Week 2)
+- [x] Create directory structure
+- [x] Update .gitignore
+- [x] Create CLAUDE.md
+- [x] Create AGENTS.md
+- [x] Write canonical docs (docs/audit/)
+- [x] Update README.md
+- [x] Initialize progress.txt + lessons.md
+- [x] Initialize uv Python environment
+- [ ] Initial commit
+
+## HW1 (Due: Apr 10, 2026)
+- [ ] Part A: Repo setup (share link)
+- [ ] Part B: Theory problems (LaTeX)
+- [ ] Part C: Perceptron implementation + experiments (Jupyter)
+- [ ] Part D: AI usage report
+
+## Phase 1: Lean Setup (Week 3, starting ~Apr 16)
+- [ ] Install elan + Lean 4
+- [ ] Complete Lean tutorials
+- [ ] lake init in lean/
+- [ ] Add Mathlib dependency
+- [ ] Write UAT theorem statement with sorry
