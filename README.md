@@ -1,39 +1,34 @@
-# Universal Approximation Theorem: Formal Verification in Lean 4
+# DSC 190/291: Learning Theory
 
-**Andrew Yang** | UC San Diego | DSC 190/291: Learning Theory | Spring 2026
+**Andrew Yang** | UC San Diego | Spring 2026
 
-A course project formalizing the Universal Approximation Theorem in Lean 4, with an interactive web-based proof presentation. This project explores the intersection of three pillars:
+Course repository for [DSC 190/291: Topics in Learning Theory](https://teach-learning-theory.tianhaowang.com/) (Prof. Tianhao Wang). The course studies the mathematical foundations of machine learning — what can be learned from data, how many samples are needed, and when efficient algorithms exist — through three pillars:
 
-1. **Learning Theory** — Rigorous study of what can be learned, sample complexity, and algorithmic efficiency
+1. **Learning Theory** — Definitions, theorems, and calculations (PAC learning, VC dimension, Rademacher complexity, online learning, etc.)
 2. **Formal Proof** — Machine-verified proofs in Lean 4, assisted by AI
-3. **Presentation** — Human-readable explanations bridging formal verification and mathematical exposition
+3. **Presentation** — Human-readable explanations and visualizations bridging formal verification and mathematical exposition
+
+## Homework
+
+Weekly assignments combining theory problems and code, stored in `hw/hwN/`. Each homework has its own plan doc with approach notes.
+
+## Quarter-Long Project
+
+Formalizing the **Universal Approximation Theorem** in Lean 4 with an interactive web-based proof presentation. Project specifications live in `docs/audit/`.
 
 ## Repository Structure
 
 ```
 .
 ├── docs/audit/          # Project specifications and canonical reference docs
-├── hw/                  # Weekly homework submissions (hw/hw1/, hw/hw2/, ...)
+├── hw/                  # Weekly homework (hw/hw1/, hw/hw2/, ...)
 ├── lean/                # Lean 4 formalization (coming soon)
 ├── presentation/        # Interactive web presentation (coming soon)
-├── course_content/      # Lecture slides, assignments, workshop materials (local only, not committed)
+├── course_content/      # Lecture slides, assignments, workshop materials (local only)
 ├── ai_workflow/         # AI collaboration artifacts, skills, session logs
 ├── CLAUDE.md            # AI workflow instructions for Claude Code
 └── AGENTS.md            # Agent configurations and usage patterns
 ```
-
-## Current Status
-
-- [x] Repository setup
-- [ ] HW1: Online prediction, Perceptron (due Apr 10)
-- [ ] Lean 4 environment setup
-- [ ] UAT theorem version selection
-- [ ] Lean formalization
-- [ ] Web presentation
-
-## Course
-
-[DSC 190/291: Topics in Learning Theory](https://teach-learning-theory.tianhaowang.com/) — Prof. Tianhao Wang, UCSD Spring 2026
 
 ## AI Workflow
 
