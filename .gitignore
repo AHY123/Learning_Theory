@@ -226,6 +226,10 @@ presentation/.astro/
 *.out
 *.toc
 
+# Course content (local only — slides, assignments, workshop materials)
+course_content/*
+!course_content/README.md
+
 # OS files
 .DS_Store
 Thumbs.db

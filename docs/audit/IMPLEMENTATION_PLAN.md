@@ -8,8 +8,8 @@
 - [x] 0.4 Create directory structure
 - [x] 0.5 Create canonical docs in docs/audit/
 - [x] 0.6 Initialize progress.txt + lessons.md
-- [ ] 0.7 Initialize uv Python environment
-- [ ] 0.8 Initial commit and push
+- [x] 0.7 Initialize uv Python environment
+- [x] 0.8 Initial commit and push
 
 ## Phase 1: Lean Setup (Week 3, starting ~Apr 16)
 

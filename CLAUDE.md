@@ -18,7 +18,7 @@
 ## Repository Structure
 
 - `docs/audit/` — Canonical reference docs (PRD, specs, implementation plan). Source of truth for project scope and tech stack.
-- `hwN/` — Homework submissions. Each has its own `hwN_plan.md`.
+- `hw/hwN/` — Homework submissions. Each has its own `hwN_plan.md`.
 - `lean/` — Lean 4 project (self-contained, `lake build` must work independently).
 - `presentation/` — Astro web presentation (self-contained, `npm run dev` must work independently).
 - `course_content/` — Instructor-provided slides, assignments, workshop materials. Reference only.
@@ -37,14 +37,14 @@
 - **Lean files**: `PascalCase.lean` (Mathlib convention)
 - **Web pages**: `kebab-case.astro`
 - **Web components**: `PascalCase.astro`
-- **Homework dirs**: `hw1/`, `hw2/`, etc.
+- **Homework dirs**: `hw/hw1/`, `hw/hw2/`, etc.
 - **Docs**: `snake_case.md`
 
 ## Git Workflow
 
 - **Branching**: One branch per homework or project milestone
 - **Commits**: Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`)
-- **Never commit**: `build/`, `.lake/`, `node_modules/`, `dist/`, `__pycache__/`, `.venv/`
+- **Never commit**: `build/`, `.lake/`, `node_modules/`, `dist/`, `__pycache__/`, `.venv/`, `course_content/*` (except its README)
 
 ## Code Quality
 

@@ -9,7 +9,7 @@
 - [x] Update README.md
 - [x] Initialize progress.txt + lessons.md
 - [x] Initialize uv Python environment
-- [ ] Initial commit
+- [x] Initial commit (a210b32)
 
 ## HW1 (Due: Apr 10, 2026)
 - [ ] Part A: Repo setup (share link)

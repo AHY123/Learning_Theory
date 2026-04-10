@@ -24,7 +24,7 @@ Formalize the Universal Approximation Theorem in Lean 4 and create an interactiv
 - Interactive lemma dependency graph (D3)
 - KaTeX math rendering throughout
 - AI workflow artifacts (CLAUDE.md, AGENTS.md, skills, session logs, evolution narrative)
-- Weekly homework submissions in dedicated directories
+- Weekly homework submissions in `hw/hwN/` directories
 
 ## Strictly Out-of-Scope
 

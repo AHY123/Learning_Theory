@@ -13,10 +13,10 @@ A course project formalizing the Universal Approximation Theorem in Lean 4, with
 ```
 .
 ├── docs/audit/          # Project specifications and canonical reference docs
-├── hw1/, hw2/, ...      # Weekly homework submissions
+├── hw/                  # Weekly homework submissions (hw/hw1/, hw/hw2/, ...)
 ├── lean/                # Lean 4 formalization (coming soon)
 ├── presentation/        # Interactive web presentation (coming soon)
-├── course_content/      # Lecture slides, assignments, workshop materials
+├── course_content/      # Lecture slides, assignments, workshop materials (local only, not committed)
 ├── ai_workflow/         # AI collaboration artifacts, skills, session logs
 ├── CLAUDE.md            # AI workflow instructions for Claude Code
 └── AGENTS.md            # Agent configurations and usage patterns
