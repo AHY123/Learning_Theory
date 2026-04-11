@@ -1,0 +1,264 @@
+\documentclass[9pt, letterpaper]{extarticle}
+
+% --- Page Layout ---
+\usepackage[
+  left=0.8in,
+  right=0.8in,
+  top=0.7in,
+  bottom=0.6in,
+  headheight=14pt,
+  headsep=8pt
+]{geometry}
+
+% --- Line spacing ---
+\linespread{1.1}
+
+% --- Math ---
+\usepackage{amsmath, amssymb, amsthm}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.2em}
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{secblue}{HTML}{1a5276}
+\definecolor{boxgray}{HTML}{f2f3f4}
+\definecolor{defblue}{HTML}{1a5276}
+\definecolor{thmgold}{HTML}{7d6608}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{secblue}}{\thesection}{0.5em}{}[\vspace{-2pt}\color{secblue}\rule{\textwidth}{0.4pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{secblue!80}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% --- Boxes ---
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{defnbox}[1]{
+    colback=defblue!5, colframe=defblue!60, boxrule=0.3pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fontupper=\small, fonttitle=\small\bfseries,
+    coltitle=defblue, colbacktitle=defblue!5,
+    title={Definition: #1}
+}
+
+\newtcolorbox{thmbox}[1]{
+    colback=thmgold!5, colframe=thmgold!60, boxrule=0.3pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fontupper=\small, fonttitle=\small\bfseries,
+    coltitle=thmgold, colbacktitle=thmgold!5,
+    title={#1}
+}
+
+\newtcolorbox{proofbox}{
+    colback=boxgray, colframe=boxgray!80!black, boxrule=0.3pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt,
+    fontupper=\small
+}
+
+% --- Headers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{HW1} Theory Solutions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Hyperlinks ---
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% --- Compact Spacing ---
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+% --- Shortcuts ---
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{secblue} Online Learning with $\Delta$-Separated Thresholds}\\[4pt]
+    {\normalsize HW1, Part B --- DSC 190/291: Learning Theory}\\[2pt]
+    {\small Andrew Yang $\cdot$ Spring 2026}
+\end{center}
+
+\vspace{6pt}
+
+%% ======================================================================
+\section{Setup \hfill \normalsize\color{gray}[Part B setup]}
+%% ======================================================================
+
+\begin{defnbox}{Threshold Classifier}
+For $\theta \in [0,1]$, $h_\theta : [0,1] \to \{-1,+1\}$ is
+\[
+  h_\theta(x) = \sgn(x - \theta) =
+  \begin{cases} +1 & x \geq \theta, \\ -1 & x < \theta. \end{cases}
+\]
+Let $\HH = \{h_\theta : \theta \in [0,1]\}$.
+\end{defnbox}
+
+\begin{defnbox}{$\Delta$-Separated Threshold-Realizable Sequence}
+A sequence $(x_1, y_1), \ldots, (x_T, y_T)$ is $\Delta$-separated
+threshold-realizable if there exist $\theta^* \in [0,1]$ and $\Delta > 0$ with
+\[
+  y_t = h_{\theta^*}(x_t) \quad \text{and} \quad |x_t - \theta^*| \geq \Delta
+  \quad \text{for all } t.
+\]
+\end{defnbox}
+
+
+%% ======================================================================
+\section{Grid + Halving Bound \hfill \normalsize\color{gray}[B.1]}
+%% ======================================================================
+
+\emph{Build a finite grid $G \subseteq [0,1]$ and show that the finite class
+$\HH_G = \{h_{\tilde\theta} : \tilde\theta \in G\}$ can classify any
+$\Delta$-separated sequence. Then run Halving on $\HH_G$ to get an
+$O(\log(1/\Delta))$ mistake bound.}
+
+\paragraph{(1) The grid.} Use
+\[
+  G \;=\; \bigl\{\, \tfrac{\Delta}{2},\; \tfrac{3\Delta}{2},\; \tfrac{5\Delta}{2},\; \ldots \,\bigr\} \cap [0,1].
+\]
+Grid points are $\Delta$ apart, and every point in $[0,1]$ is within $\Delta/2$
+of some grid point.
+
+\paragraph{(2) Grid size.}
+\[
+  |G| \;\leq\; \lceil 1/\Delta \rceil \;=\; O(1/\Delta).
+\]
+
+\paragraph{(3) Consistency.}
+
+\begin{thmbox}{Lemma (Grid Consistency)}
+For any $\Delta$-separated sequence with threshold $\theta^*$, there is some
+$\tilde\theta \in G$ with $h_{\tilde\theta}(x_t) = y_t$ for every $t$.
+\end{thmbox}
+
+\begin{proofbox}
+Pick the grid point $\tilde\theta$ closest to $\theta^*$, so
+$|\tilde\theta - \theta^*| \leq \Delta/2$. Every $x_t$ is at least $\Delta$
+away from $\theta^*$, so $\tilde\theta$ sits between $x_t$ and $\theta^*$
+(or on the same side). In detail:
+
+\emph{If $y_t = +1$:} $x_t \geq \theta^* + \Delta \geq \tilde\theta + \Delta/2 > \tilde\theta$, so $h_{\tilde\theta}(x_t) = +1$.
+
+\emph{If $y_t = -1$:} $x_t \leq \theta^* - \Delta \leq \tilde\theta - \Delta/2 < \tilde\theta$, so $h_{\tilde\theta}(x_t) = -1$.
+
+Either way the labels match. \hfill$\square$
+\end{proofbox}
+
+\paragraph{(4) Halving bound.} Since $\HH_G$ is finite and contains a
+consistent hypothesis, we can run Halving on it. Each mistake halves the
+version space, so after $M$ mistakes at least one hypothesis remains:
+$|\HH_G|/2^M \geq 1$.
+
+\begin{thmbox}{Theorem (Halving Mistake Bound)}
+\[
+  M_{\text{Halving}} \;\leq\; \lfloor \log_2 |\HH_G| \rfloor
+  \;\leq\; \lfloor \log_2 \lceil 1/\Delta \rceil \rfloor
+  \;=\; O(\log(1/\Delta)).
+\]
+\end{thmbox}
+
+
+%% ======================================================================
+\section{Feature Map + Perceptron Bound \hfill \normalsize\color{gray}[B.2]}
+%% ======================================================================
+
+\emph{Find a feature map $\phi$ and a unit vector $u^*$ so that every
+$\Delta$-separated sequence is linearly separable under $\phi$ with margin
+$\geq c\Delta$ and feature norm $\leq R$. Then apply Perceptron to get an
+$O(1/\Delta^2)$ mistake bound.}
+
+\paragraph{(1) Feature map.} Let
+\[
+  \phi(x) \;=\; (x,\, 1) \in \R^2.
+\]
+Then for any $\theta$, writing $v_\theta = (1, -\theta)$,
+\[
+  \ip{v_\theta}{\phi(x)} \;=\; x - \theta,
+  \qquad \text{so} \qquad
+  h_\theta(x) \;=\; \sgn(\ip{v_\theta}{\phi(x)}).
+\]
+Threshold classification is now a homogeneous linear classifier in $\R^2$.
+
+\paragraph{(2) Unit vector.}
+\[
+  u^* \;=\; \frac{(1,\, -\theta^*)}{\sqrt{1 + (\theta^*)^2}}, \qquad \|u^*\| = 1.
+\]
+
+\paragraph{(3) Margin bound.} The lifted sequence is linearly separable by
+$u^*$ with margin $\geq \Delta/\sqrt{2}$. For every $t$, using
+$y_t(x_t - \theta^*) = |x_t - \theta^*| \geq \Delta$ and
+$1 + (\theta^*)^2 \leq 2$:
+\[
+  y_t \ip{u^*}{\phi(x_t)}
+  \;=\; \frac{|x_t - \theta^*|}{\sqrt{1 + (\theta^*)^2}}
+  \;\geq\; \frac{\Delta}{\sqrt 2}.
+\]
+This is strictly positive for every $t$, so $u^*$ linearly separates the
+sequence with margin $\gamma := \Delta/\sqrt 2$.
+
+\paragraph{(4) Norm bound.} $\|\phi(x_t)\|^2 = x_t^2 + 1 \leq 2$, so
+$\|\phi(x_t)\| \leq \sqrt{2} =: R$.
+
+\paragraph{(5) Perceptron bound.} Novikoff's theorem gives
+\begin{thmbox}{Corollary (Perceptron Mistake Bound)}
+\[
+  M_{\text{Perceptron}}
+  \;\leq\; \frac{R^2}{\gamma^2}
+  \;\leq\; \frac{2}{(\Delta/\sqrt 2)^2}
+  \;=\; \frac{4}{\Delta^2}
+  \;=\; O(1/\Delta^2).
+\]
+\end{thmbox}
+
+
+%% ======================================================================
+\section{Comparing the Bounds \hfill \normalsize\color{gray}[B.3]}
+%% ======================================================================
+
+\emph{Why doesn't the continuous-threshold impossibility result contradict
+B.1, and why do the two bounds $O(\log(1/\Delta))$ and $O(1/\Delta^2)$ look
+so different?}
+
+\paragraph{(1) No contradiction with impossibility.}
+The impossibility result assumes there is no margin at all. The adversary
+wins by placing each new point arbitrarily close to $\theta^*$ and flipping
+the label. $\Delta$-separation blocks exactly this move: every point is at
+least $\Delta$ away from $\theta^*$, so the adversary has nothing to work
+with. The two settings (no margin vs.\ margin $\Delta$) are different
+problems, and a finite bound in the second doesn't contradict impossibility
+in the first.
+
+\paragraph{(2) Why the bounds differ.}
+The two algorithms use different structure in the problem:
+\begin{itemize}
+  \item \textbf{Halving uses class size.} Its bound $\log_2 |\HH_G|$ only
+  cares that the class is finite. We built one of size $O(1/\Delta)$, so
+  the log gives $O(\log(1/\Delta))$.
+  \item \textbf{Perceptron uses margin.} Its bound $R^2/\gamma^2$ only cares
+  about margin and radius. Here $\gamma \geq \Delta/\sqrt 2$ and $R \leq \sqrt 2$,
+  so we get $O(1/\Delta^2)$.
+\end{itemize}
+
+\paragraph{(3) Which is better?}
+For this problem, Halving wins by a huge margin --- for $\Delta = 0.01$,
+Halving's bound is $\lfloor\log_2 100\rfloor = 6$ mistakes versus Perceptron's
+$40{,}000$. But Halving isn't always better. Perceptron's bound doesn't
+depend on $|\HH|$ or the dimension (Experiment 3 in Part C confirms this),
+while Halving pays $\log_2|\HH|$, which can be huge. The right bound depends
+on what the algorithm can see: class size or margin.
+
+
+\end{document}

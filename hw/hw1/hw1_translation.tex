@@ -1,0 +1,426 @@
+\documentclass[9pt, letterpaper]{extarticle}
+
+% --- Page Layout ---
+\usepackage[
+  left=0.4in,
+  right=0.4in,
+  top=0.7in,
+  bottom=0.4in,
+  headheight=14pt,
+  headsep=8pt
+]{geometry}
+
+% --- Line spacing ---
+\linespread{1.05}
+
+% --- Two-column (wide left, narrow right) ---
+\usepackage{paracol}
+\setcolumnwidth{0.60\textwidth, 0.36\textwidth}
+\setlength{\columnsep}{14pt}
+
+% --- Math ---
+\usepackage{amsmath, amssymb, amsthm}
+
+% --- Graphics ---
+\usepackage{tikz}
+
+% --- Tables ---
+\usepackage{booktabs}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.2em}
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{secblue}{HTML}{1a5276}
+\definecolor{boxgray}{HTML}{f2f3f4}
+\definecolor{intgreen}{HTML}{0e6655}
+\definecolor{eqpurple}{HTML}{6c3483}
+\definecolor{delivgold}{HTML}{7d6608}
+\definecolor{hintblue}{HTML}{21618c}
+\definecolor{tagcolor}{HTML}{2874a6}
+
+% --- Column rule ---
+\colseprulecolor{secblue!20}
+\setlength{\columnseprule}{0.4pt}
+
+% --- Label command (for left column, uses tikz) ---
+\newcommand{\lbl}[1]{%
+  \tikz[baseline=(char.base)]{%
+    \node[fill=tagcolor!15, draw=tagcolor!60, rounded corners=2pt,
+          inner sep=1.5pt, minimum size=10pt, font=\scriptsize\bfseries\color{tagcolor}]
+         (char) {#1};%
+  }%
+}
+% --- Label for inside tcolorbox titles (pure text, no tikz) ---
+\newcommand{\titlelbl}[1]{%
+  \colorbox{tagcolor!15}{\scriptsize\bfseries\color{tagcolor}\,#1\,}%
+}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{secblue}}{\thesection}{0.5em}{}[\vspace{-2pt}\color{secblue}\rule{\textwidth}{0.4pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{secblue!80}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+% --- Boxes (label is always required) ---
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{intuit}[1]{
+    colback=boxgray, colframe=intgreen!60, boxrule=0.3pt,
+    left=3pt, right=3pt, top=2pt, bottom=2pt,
+    fontupper=\scriptsize\itshape, fonttitle=\scriptsize\bfseries,
+    coltitle=intgreen, colbacktitle=boxgray,
+    title={In Plain Language \hfill \titlelbl{#1}}
+}
+
+\newtcolorbox{prereqbox}[2]{
+    colback=eqpurple!5, colframe=eqpurple!60, boxrule=0.3pt,
+    left=3pt, right=3pt, top=2pt, bottom=2pt,
+    fontupper=\scriptsize, fonttitle=\scriptsize\bfseries,
+    coltitle=eqpurple, colbacktitle=eqpurple!5,
+    title={#1 \hfill \titlelbl{#2}}
+}
+
+\newtcolorbox{delivbox}[1]{
+    colback=delivgold!5, colframe=delivgold!60, boxrule=0.3pt,
+    left=3pt, right=3pt, top=2pt, bottom=2pt,
+    fontupper=\scriptsize, fonttitle=\scriptsize\bfseries,
+    coltitle=delivgold, colbacktitle=delivgold!5,
+    title={Deliverables \hfill \titlelbl{#1}}
+}
+
+\newtcolorbox{hintbox}[1]{
+    colback=hintblue!5, colframe=hintblue!40, boxrule=0.3pt,
+    left=3pt, right=3pt, top=2pt, bottom=2pt,
+    fontupper=\scriptsize, fonttitle=\scriptsize\bfseries,
+    coltitle=hintblue, colbacktitle=hintblue!5,
+    title={Key Insight \hfill \titlelbl{#1}}
+}
+
+% --- Headers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{HW1} Annotated Translation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Hyperlinks ---
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% --- Compact Spacing ---
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+% --- Theorem Environments ---
+\newtheoremstyle{compact}{2pt}{2pt}{\itshape}{}{\bfseries\color{secblue}}{.}{ }{}
+\theoremstyle{compact}
+\newtheorem{definition}{Definition}
+
+% --- Shortcuts ---
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Y}{\mathcal{Y}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{secblue} Assignment 1 --- Annotated Translation}\\[3pt]
+    {\normalsize DSC 190/291: Learning Theory $\cdot$ Spring 2026}\\[2pt]
+    {\scriptsize\color{gray} Left: original questions \quad$|$\quad Right: annotations \quad$|$\quad Matching \lbl{x} labels connect the two sides}
+\end{center}
+
+\vspace{4pt}
+
+%% ======================================================================
+\section{Part B: Theory Problem \hfill\normalsize\color{gray}(40 pts)}
+%% ======================================================================
+
+\begin{paracol}{2}
+\raggedright
+
+% ---- LEFT: Setup ----
+\subsection{Setup}
+
+\lbl{a}\; Let $\X = [0,1]$, $\Y = \{-1,+1\}$, and define
+$h_\theta(x) = \sgn(x - \theta)$,
+where $\sgn(z) = +1$ for $z \geq 0$ and $-1$ for $z < 0$.
+
+\medskip
+
+\lbl{b}\; \begin{definition}[$\Delta$-Separated Threshold-Realizable]
+A sequence $(x_t, y_t)_{t=1}^T$ is $\Delta$-separated threshold-realizable if $\exists\, \theta^* \in [0,1]$, $\Delta > 0$ s.t.
+\vspace{-2pt}
+\[
+  y_t = h_{\theta^*}(x_t) \;\;\text{and}\;\; |x_t - \theta^*| \geq \Delta \;\;\forall\, t.
+\]
+\end{definition}
+
+% ---- RIGHT: Setup annotations ----
+\switchcolumn
+
+\begin{intuit}{a}
+We classify points on $[0,1]$ by picking a cutoff~$\theta$. Right of $\theta$ is $+1$, left is $-1$. The simplest classifier.
+\end{intuit}
+
+\vspace{4pt}
+
+\begin{intuit}{b}
+A true threshold $\theta^*$ exists and labels match it. The twist: a \textbf{buffer zone} of width $2\Delta$ around $\theta^*$ --- no points land there. Removes the adversary's power to exploit the boundary.
+\end{intuit}
+
+% ---- LEFT: Prerequisites ----
+\switchcolumn*
+
+\subsection{Prerequisite Theory}
+
+\lbl{c}\; \textbf{Online learning model.}\quad
+At each round $t$: adversary reveals $x_t$, learner predicts $\hat{y}_t$, true $y_t$ revealed. Goal: minimize total mistakes. Worst-case adversary.
+
+\lbl{d}\; \textbf{Halving algorithm.}\quad
+Given finite $\HH$, $|\HH| = N$: maintain version space $V_t \subseteq \HH$ (consistent hypotheses). Majority vote. On mistake, $\geq$ half eliminated.
+\textbf{Bound:} $\leq \log_2 N$.
+
+\lbl{e}\; \textbf{Perceptron.}\quad
+Data in $\mathbb{R}^d$, separable with margin $\gamma$, bounded $\|x_t\| \leq R$.
+Init $w_0 = 0$; predict $\hat{y}_t = \sgn(\ip{w_t}{x_t})$; on mistake: $w_{t+1} = w_t + y_t x_t$.
+\textbf{Bound:} $\leq R^2/\gamma^2$.
+
+\lbl{f}\; \textbf{Threshold impossibility.}\quad
+$\{h_\theta : \theta \in [0,1]\}$ is uncountable. Adversary forces a mistake every round by placing points at the boundary.
+
+% ---- RIGHT: Prereq annotations ----
+\switchcolumn
+
+\begin{prereqbox}{Halving Intuition}{d}
+Binary search over hypotheses. Each mistake halves the candidates $\Rightarrow$ at most $\log_2 N$ total.
+\end{prereqbox}
+
+\vspace{4pt}
+
+\begin{prereqbox}{Perceptron Intuition}{e}
+Exploits \emph{geometric} structure (margin). Larger margin $\Rightarrow$ fewer mistakes. \textbf{Dimension-free}: depends only on $R$ and $\gamma$.
+\end{prereqbox}
+
+\vspace{4pt}
+
+\begin{prereqbox}{Why $\Delta$-Separation?}{f}
+Neutralizes the adversary. Buffer zone around $\theta^*$ $\Rightarrow$ no boundary points $\Rightarrow$ problem becomes learnable.
+\end{prereqbox}
+
+% ---- LEFT: B.1 ----
+\switchcolumn*
+
+\subsection{B.1: Continuous $\to$ finite class}
+
+\lbl{g}\; Design a finite grid $G \subseteq [0,1]$ (size depending only on $\Delta$). Let $\HH_G = \{h_\theta : \theta \in G\}$.
+
+Prove: for every $\Delta$-separated sequence, $\exists\, \tilde\theta \in G$ with
+$h_{\tilde\theta}(x_t) = y_t$ for all $t$.
+
+Use Halving $\Rightarrow$ $O(\log(1/\Delta))$ mistakes.
+
+State: grid $G$, size $|G|$ vs $\Delta$, mistake bound.
+
+% ---- RIGHT: B.1 annotations ----
+\switchcolumn
+
+\begin{hintbox}{g}
+Discretize. If spacing $< \Delta$, no data point falls between $\theta^*$ and nearest grid point $\tilde\theta$ --- so they agree on all labels.
+\end{hintbox}
+
+\vspace{4pt}
+
+\begin{delivbox}{g}
+\begin{enumerate}
+  \item Grid $G$ (spacing, points)
+  \item $|G|$ as function of $\Delta$
+  \item Consistency proof
+  \item Mistake bound via Halving
+\end{enumerate}
+\end{delivbox}
+
+% ---- LEFT: B.2 ----
+\switchcolumn*
+
+\subsection{B.2: Margin from separation}
+
+\lbl{h}\; Choose feature map $\phi: [0,1] \to \mathbb{R}^d$ and unit vector $u^*$ (depending on $\theta^*$).
+
+Prove every $\Delta$-separated sequence is linearly separable with margin $\geq c\Delta$ and $\|\phi(x)\| \leq R$.
+
+Apply Perceptron $\Rightarrow$ $O(1/\Delta^2)$ mistakes.
+
+Specify: $\phi$, margin bound, norm bound, mistake bound.
+
+% ---- RIGHT: B.2 annotations ----
+\switchcolumn
+
+\begin{hintbox}{h}
+$h_\theta(x) = \sgn(x{-}\theta) = \sgn(\ip{(1,-\theta)}{(x,1)})$.
+
+So $\phi(x) = (x, 1)$ lifts thresholds into 2D linear classification. $\Delta$-separation $\Rightarrow$ margin $\Theta(\Delta)$.
+\end{hintbox}
+
+\vspace{4pt}
+
+\begin{delivbox}{h}
+\begin{enumerate}
+  \item Feature map $\phi$
+  \item Unit vector $u^*$
+  \item Margin $\geq c\Delta$
+  \item Norm bound $R$
+  \item Perceptron mistake bound
+\end{enumerate}
+\end{delivbox}
+
+% ---- LEFT: B.3 ----
+\switchcolumn*
+
+\subsection{B.3: Comparison}
+
+\lbl{i}\; Why doesn't the threshold impossibility contradict B.1?
+
+Compare $O(\log(1/\Delta))$ vs $O(1/\Delta^2)$ --- why different scaling? What does each measure?
+
+% ---- RIGHT: B.3 annotations ----
+\switchcolumn
+
+\begin{intuit}{i}
+No contradiction: $\Delta$-separation constrains the adversary.
+
+\textbf{Halving}: combinatorial --- class size $O(1/\Delta)$, take $\log$.
+
+\textbf{Perceptron}: geometric --- margin $\gamma \sim \Delta$, get $1/\Delta^2$.
+
+Different algorithms, different lenses.
+\end{intuit}
+
+% ---- LEFT: B.4 ----
+\switchcolumn*
+
+\subsection{B.4: (Opt.) Audit AI proof}
+
+\lbl{j}\; AI claims: \textit{``Thresholds form class of size $O(1/\Delta)$. Therefore any learner makes $\leq O(\log(1/\Delta))$ mistakes.''}
+
+Find $\geq 2$ errors. Correct and prove.
+
+% ---- RIGHT: B.4 annotations ----
+\switchcolumn
+
+\begin{intuit}{j}
+\textbf{Error 1:} ``Any learner'' --- needs Halving. Perceptron gets $O(1/\Delta^2)$.
+
+\textbf{Error 2:} Class size $\neq$ universal bound. The $\log$ comes from Halving's mechanism specifically.
+\end{intuit}
+
+\end{paracol}
+
+
+%% ======================================================================
+\section{Part C: Perceptron Experiments \hfill\normalsize\color{gray}(35 pts)}
+%% ======================================================================
+
+\begin{paracol}{2}
+\raggedright
+
+% ---- LEFT ----
+Verify $R^2/\gamma^2$ bound experimentally.
+
+\medskip
+
+\lbl{k}\; \textbf{C.1 --- Data generation.}
+How do you generate data where you \textit{know} $\gamma$ and $R$?
+
+\lbl{l}\; \textbf{C.2 --- $M$ vs $1/\gamma^2$.}
+Plot mistakes against $1/\gamma^2$.
+
+\lbl{m}\; \textbf{C.3 --- Tightness.}
+Is $R^2/\gamma^2$ tight in practice?
+
+\lbl{n}\; \textbf{C.4 --- Dimension independence.}
+The bound is $d$-free. Observed?
+
+\lbl{o}\; \textbf{C.5 --- $\gamma \to 0$.}
+What happens as margin vanishes?
+
+\lbl{p}\; \textbf{C.6 --- Verification.}
+How did you verify correctness?
+
+% ---- RIGHT ----
+\switchcolumn
+
+\begin{prereqbox}{Experimental Design}{k}
+\textbf{Control} $\gamma$ and $R$ exactly. Pick known $w^*$, sample points, reject those with $|\ip{w^*}{x}| < \gamma$.
+\end{prereqbox}
+
+\vspace{4pt}
+
+\begin{intuit}{l--p}
+\textbf{C.2:} Several $\gamma$ values, plot. Expect linear in $1/\gamma^2$.
+
+\textbf{C.3:} Compare actual vs bound. Gap?
+
+\textbf{C.4:} Fix $\gamma, R$; vary $d$. Should be constant.
+
+\textbf{C.5:} Mistakes $\to \infty$. Connects to impossibility.
+
+\textbf{C.6:} Convergence, bound check, non-separable test.
+\end{intuit}
+
+\end{paracol}
+
+
+%% ======================================================================
+\section{Part D: AI Usage Report \hfill\normalsize\color{gray}(15 pts)}
+%% ======================================================================
+
+\begin{paracol}{2}
+\raggedright
+
+% ---- LEFT ----
+\lbl{q}\; Write $\sim$half a page:
+\begin{enumerate}
+  \item Which parts used AI?
+  \item \textbf{Accepted} AI suggestion + why
+  \item \textbf{Rejected/modified} suggestion + why
+  \item How did you verify correctness?
+\end{enumerate}
+
+% ---- RIGHT ----
+\switchcolumn
+
+\begin{intuit}{q}
+Reflective piece. Be specific: which prompt, what output, why you trusted or didn't. Concrete examples valued over vague statements.
+\end{intuit}
+
+\end{paracol}
+
+%% ======================================================================
+\vspace{6pt}
+{\color{secblue}\rule{\textwidth}{0.4pt}}
+\vspace{2pt}
+
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Part & Type & Format & Key Challenge \\
+\midrule
+B.1 & Theory & \LaTeX & Right grid spacing \\
+B.2 & Theory & \LaTeX & Feature map + margin \\
+B.3 & Theory & \LaTeX & Why bounds differ \\
+B.4 & Theory (opt.) & \LaTeX & Logical critique \\
+C & Code & Jupyter & Data gen, informative plots \\
+D & Writing & Markdown & Honest reflection \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
