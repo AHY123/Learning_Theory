@@ -1,0 +1,111 @@
+\documentclass[8pt, letterpaper, twocolumn]{extarticle}
+
+% --- Page Layout ---
+\usepackage[margin=0.3in]{geometry}
+
+% --- Math ---
+\usepackage{amsmath, amssymb, amsfonts}
+
+% --- Graphics (for resizebox) ---
+\usepackage{graphicx}
+
+% --- Tables ---
+\usepackage{booktabs}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.2em}
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{secblue}{HTML}{1a5276}
+\definecolor{boxgray}{HTML}{f2f3f4}
+\definecolor{intgreen}{HTML}{0e6655}
+\definecolor{eqpurple}{HTML}{6c3483}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{secblue}}{\thesection}{0.5em}{}[\vspace{-2pt}\color{secblue}\rule{\columnwidth}{0.4pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{secblue!80}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{4pt}{4pt}
+
+% --- Intuition Box ---
+\usepackage[most]{tcolorbox}
+\newtcolorbox{intuition}{
+    colback=boxgray, colframe=intgreen!60, boxrule=0.3pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt,
+    fontupper=\small\itshape, title={\small\bfseries\color{intgreen} Intuition},
+    coltitle=intgreen, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=boxgray, colframe=intgreen!60, boxrule=0.3pt}
+}
+
+% --- Example Box ---
+\newtcolorbox{examplebox}[1][Example]{
+    colback=eqpurple!5, colframe=eqpurple!60, boxrule=0.3pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt,
+    fontupper=\small, title={\small\bfseries\color{eqpurple} #1},
+    coltitle=eqpurple, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={colback=eqpurple!5, colframe=eqpurple!60, boxrule=0.3pt}
+}
+
+% --- Headers & Page Numbers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{DSC 120} Reference Sheet}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Hyperlinks ---
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% --- Compact Spacing ---
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{12pt}
+
+% --- Keep sections together ---
+\usepackage{needspace}
+\newcommand{\sectionbreak}{\needspace{8\baselineskip}}
+\let\oldsection\section
+\renewcommand{\section}[1]{\sectionbreak\oldsection{#1}}
+
+% --- Topic Title (big heading spanning column) ---
+\newcommand{\topictitle}[1]{%
+    \needspace{6\baselineskip}%
+    \vspace{6pt}%
+    \noindent\colorbox{secblue!10}{%
+        \parbox{\dimexpr\columnwidth-8pt\relax}{%
+            \centering\vspace{2pt}%
+            {\large\bfseries\color{secblue} #1}%
+            \vspace{2pt}%
+        }%
+    }%
+    \vspace{4pt}%
+}
+
+\begin{document}
+\normalsize
+
+\begin{center}
+    {\LARGE\bfseries\color{secblue} DSC 120 Reference Sheet}\\[4pt]
+    {\normalsize Topics 1--7 + Math Reference}\\[2pt]
+    {\small\color{gray} Open-note exam reference}
+\end{center}
+
+\vspace{4pt}
+
+% --- Section Inputs ---
+\input{sections/linear_algebra}
+\input{sections/discrete_time_signals}
+\input{sections/convolution}
+\input{sections/frequency_domain}
+\input{sections/filtering_denoising}
+\input{sections/sampling_reconstruction}
+\input{sections/haar_wavelets}
+\input{sections/math_reference}
+
+\end{document}
