@@ -226,6 +226,11 @@ presentation/.astro/
 *.out
 *.toc
 
+# HW intermediate PDFs (regeneratable from sources).
+# Only the final merged hwN_submission.pdf is tracked.
+hw/*/*.pdf
+!hw/*/hw*_submission.pdf
+
 # Course content (local only — slides, assignments, workshop materials)
 course_content/*
 !course_content/README.md

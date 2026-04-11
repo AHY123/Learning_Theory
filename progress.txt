@@ -12,10 +12,16 @@
 - [x] Initial commit (a210b32)
 
 ## HW1 (Due: Apr 10, 2026)
-- [ ] Part A: Repo setup (share link)
-- [ ] Part B: Theory problems (LaTeX)
-- [ ] Part C: Perceptron implementation + experiments (Jupyter)
-- [ ] Part D: AI usage report
+- [ ] Part A: Repo setup (share link on Canvas)
+- [x] Phase 1: Translation doc (hw1_translation.tex → PDF)
+- [x] Phase 2 templates: hw1_solutions.tex, perceptron.ipynb, ai_usage_report.md
+- [x] Phase 2: Working solutions
+  - [x] Part B: Theory proofs (hw1_solutions.tex, 2pp) — B.1/B.2/B.3; B.4 skipped (optional)
+  - [x] Part C: Perceptron code + experiments (perceptron.ipynb, 13pp) — C.1-C.6 all filled, executed, plots embedded
+  - [x] Part D: AI usage report (ai_usage_report.md, 2pp)
+- [x] Phase 3: Review & check (sub-agent review of Part B+C; caught |G| formula bug in B.1, fixed)
+- [x] Phase 4: Compile (hw1_submission.pdf, 17 pages: B + C + D merged via pdfunite)
+- [ ] Phase 5: Commit and push
 
 ## Phase 1: Lean Setup (Week 3, starting ~Apr 16)
 - [ ] Install elan + Lean 4
